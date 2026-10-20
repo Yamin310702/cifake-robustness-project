@@ -1,0 +1,19 @@
+{
+  "repository": "dragonintelligence/CIFAKE-image-dataset",
+  "revision": "6eebd6090fe3c0d9d44f899a25f0a34e3c2dad31",
+  "labels": {
+    "0": "FAKE",
+    "1": "REAL"
+  },
+  "splits": {
+    "train": {
+      "rows": 100000,
+      "fingerprint": "b0320f529b5240fa"
+    },
+    "test": {
+      "rows": 20000,
+      "fingerprint": "992748872887b659"
+    }
+  },
+  "provenance_note": "Community mirror; correspondence with original Kaggle rows not independently verified."
+}

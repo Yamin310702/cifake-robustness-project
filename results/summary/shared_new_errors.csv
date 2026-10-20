@@ -1,0 +1,7 @@
+condition,both_models_newly_wrong,cnn_only_newly_wrong,mobilenet_only_newly_wrong,new_error_set_jaccard
+jpeg_q90,0,54,70,0.0
+jpeg_q70,5,103,72,0.027777777777777776
+jpeg_q50,38,394,398,0.04578313253012048
+blur_r0.5,318,1429,250,0.15923885828743115
+blur_r1.0,2158,1045,779,0.5419387242591662
+blur_r1.5,1746,1184,1417,0.40165631469979296

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "export_date": "2026-10-20",
+  "source": {
+    "repository": "dragonintelligence/CIFAKE-image-dataset",
+    "revision": "6eebd6090fe3c0d9d44f899a25f0a34e3c2dad31",
+    "labels": {
+      "0": "FAKE",
+      "1": "REAL"
+    },
+    "splits": {
+      "train": {
+        "rows": 100000,
+        "fingerprint": "b0320f529b5240fa"
+      },
+      "test": {
+        "rows": 20000,
+        "fingerprint": "992748872887b659"
+      }
+    },
+    "provenance_note": "Community mirror; correspondence with original Kaggle rows not independently verified."
+  },
+  "clean_indices_sha256": "dc95788e7de8c5d0a32d9613fd2d8208d286694877ab03e3dc712604b22430a9",
+  "checkpoint_hashes": {
+    "cnn": "af1d9d165fdf8447aa4ca2b4aa4943938109d282bd95b83b98de6fd745a018e5",
+    "mobilenet": "b302506364f3d190ef265249453914dae52e65a73eff7e84a11e6414b006a223"
+  },
+  "original_protocol_sha256": "47085a08ef0573b6cf2e4968928b47900a05571f653c88946439ccaa3766f812",
+  "portable_protocol_sha256": "3c6f721c4b86d749c75ad7d3279e7cd051345dc5ee065ff2865b2d97475f6be9",
+  "test_evaluated": false,
+  "files": {
+    ".gitignore": "ecb96d5fb30ecaf7f38c1d70f39489b10b8c729af150c87da6c7abf8c39b5759",
+    "README.md": "72a214b9240ec5f9168715bebda58fa48a975ae6f117b462cd594dd6bbffc0d6",
+    "checkpoints/README.md": "280895e76e571821aac9a41174752b1ce87ba9902459846e0edb3a3abe528e5e",
+    "data/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/split_indices_clean.npz": "dc95788e7de8c5d0a32d9613fd2d8208d286694877ab03e3dc712604b22430a9",
+    "docs/CIFAKE_CLEANUP_REPORT.md": "9baa9ff83f7a859cec151bef08c03735c23fc99e3189aadcace2225da760c564",
+    "docs/FINAL_TEST_PROTOCOL.md": "44e89616c3a509e6e4e92038b241528aae3144d584f0720a5a7b434a3f48877a",
+    "docs/MODEL_COMPARISON.md": "e17c5197e2eabaabb3b50660d80272c469b6b704faba1376526b3b5eb065570b",
+    "docs/ROBUSTNESS_REPORT.md": "05c9b32a121eff53226d4b4ba3ff8a9c456254cd7bbcb83db516b6215d25bc0d",
+    "docs/STATISTICAL_ERROR_ANALYSIS.md": "580b90415c80a6bebf5daaae857c9a480cf4e80245553bd723e34c24469aac75",
+    "docs/proposal.md": "6a1954080d8aee973cf615bfd8e51941b5ee8726309bfa86b93cdec163368a53",
+    "notebooks/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protocols/final_test_protocol.json": "3c6f721c4b86d749c75ad7d3279e7cd051345dc5ee065ff2865b2d97475f6be9",
+    "protocols/final_test_protocol.sha256": "2ac5185e5799d62ed7830b96cacb2ec0517bcc99e139a7b21f414f36e45a8753",
+    "requirements-lock.txt": "d762695b1a6688ac78a19536d8116643b750090b5983de16f290ace5645ec99c",
+    "requirements.txt": "6cbf4e0aa6adfb250c63c36f513c23f08112a6372e4441156c1ad2be01c60b6d",
+    "results/cleanup_summary.json": "3abe976bfa22ee969079a15d762e899aa584073fa3d557ec0c10c2651f2e3352",
+    "results/dataset_source.json": "db4c82cef98d942cbd1a8fb4489948a064ff11e05cc62c72c5ca45af288eeda3",
+    "results/figures/accuracy_difference_intervals.png": "1651a16c23233fc00a642b74a3110b4e437104764f8858b4879f5cd7bb5b1115",
+    "results/figures/cifake_samples.png": "419cfa0139f7107f7ae18017980d92dc756fd81418f7164143fd68710b2a4588",
+    "results/figures/class_recall_and_prediction_bias.png": "3550454621d30e6e2199f49dbb1e121541882358a76c7fc0cba4ccfea2a2a723",
+    "results/figures/robustness_drops.png": "1a91068e293e0ffcab1a2f6b29d29abb6864c2728882d490eff98f413f687caa",
+    "results/figures/training_curves_cnn.png": "8f4412e005a63712bde8009adf0759d8024204f26fd0f1162cde812a03f5b04f",
+    "results/figures/training_curves_mobilenet.png": "5d8a2c18c0ab0d04619a5f3bd423dd9f4ce9451a9f656a9d24a40c404dd881ed",
+    "results/split_metadata.json": "965ecc6f6deb670156e91770ca869197074ddf9fafe85d35e4d0d178e1ecc4e3",
+    "results/summary/accuracy_difference_intervals.csv": "8780b27a6a7a47162e44c2ac5467b1c466f38ea178e56b72962b33e4e6d1c222",
+    "results/summary/class_recall_and_prediction_bias.csv": "5b2a73440be060787a7957cae18f2a6a05632db3506c967216f33c7ee36a0efb",
+    "results/summary/cnn_validation_metrics.json": "e3d750d13dc8eaa77b819af38c7c4e2ecd75b6b90895cd53fec991ebb80a0f63",
+    "results/summary/correctness_transitions.csv": "0ddea76951ba4fd81ee18da9a9f2281f80f8663954e55731f36facbddda49bc9",
+    "results/summary/mobilenet_validation_metrics.json": "e11c97b7b103aec3fc775b77a0abb6cc5a643692fde6751b47dd4eb3804f8e16",
+    "results/summary/robustness_metrics.csv": "3d4e2af9bd86d803c318f1bad2f93f43ff362d9204b47281744a9b0ff9b671b5",
+    "results/summary/shared_new_errors.csv": "9c3b912065b855e24bd3907bad13b316edd30d1fc61520a2ab737b41dc0dd695",
+    "src/01_explore_data.py": "4c6ffc7951b14339ca29e1ce1979e39e5231029c4b2fed820dd83cac988f503b",
+    "src/02_visualize.py": "a4227f2385499d1fd43e0fef9dd840211547d598c66ed51c02bf0b57af2afa39",
+    "src/03_check_images.py": "73cb12a6d71abb39e78d197822ef915d3b96fa8afc3521057da549bada50b41b",
+    "src/04_make_splits.py": "b6a0d278e5c75fc409c819b88685d193b480b6d7ef623d35b570d11d5ff91232",
+    "src/05_check_duplicates.py": "19248bfbdea027f078d7288fe9c5c1ec17997fa012677ac11c009691755fbc91",
+    "src/06_clean_splits.py": "481b06b9af981059c14d8718b66a6ffb025ce35d93a14b95365bb3fdf6692282",
+    "src/07_train_cnn.py": "19e1d3edeb7e324916ecc5c66b2c6a6c13100722e4ac77258513e48ee1aa540a",
+    "src/08_train_mobilenet.py": "c9f0e71965a16b710e1cc1980a69685d2364b2108739846acd37ed853a9c59a9",
+    "src/09_robustness_validation.py": "66e616345cf6a0585f9617f2f30b03b36f05062188fc29f15d7a21c8befc3107",
+    "src/10_statistical_error_analysis.py": "e4194f5c572e1cdf7cd50fa41c0dffb20a4aa5b5ef68041977144b1f8ce785ef",
+    "src/cnn_baseline.py": "2a95917586d748b7c8269e3df5927237a1e38a3b27d800b5abcc0decb47ac96d",
+    "src/common.py": "3e8a862271faed2f89135830d816228a823226f4214e49da75745daefb569f59",
+    "src/mobilenet_transfer.py": "36d19d57691f48f6d5bc7281bbd74acbbf95571c16b2850b49582241852b467e",
+    "src/run_preparation.py": "e984158463f9278c4dba72143ff17ae55cba98260ba842995e3a959f5ad73214",
+    "src/training_data.py": "da4dad6a303f4b2855cb7f08c969e90a3c8486c49ae75633ae1c6aeadd13401e"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "source": {
+    "repository": "dragonintelligence/CIFAKE-image-dataset",
+    "revision": "6eebd6090fe3c0d9d44f899a25f0a34e3c2dad31",
+    "labels": {
+      "0": "FAKE",
+      "1": "REAL"
+    },
+    "splits": {
+      "train": {
+        "rows": 100000,
+        "fingerprint": "b0320f529b5240fa"
+      },
+      "test": {
+        "rows": 20000,
+        "fingerprint": "992748872887b659"
+      }
+    },
+    "provenance_note": "Community mirror; correspondence with original Kaggle rows not independently verified."
+  },
+  "original_indices_sha256": "02c2e7b496fcc66e5b70d5d851a924faf7750a36e345c91be69e5bd4e2257973",
+  "clean_indices_sha256": "dc95788e7de8c5d0a32d9613fd2d8208d286694877ab03e3dc712604b22430a9",
+  "index_spaces": {
+    "train_idx": "original train",
+    "val_idx": "original train",
+    "test_idx": "original test"
+  },
+  "policy": [
+    "Preserve every original test row in original order",
+    "Exclude train/validation content matching test",
+    "Training has priority over validation for shared content",
+    "Keep first occurrence in saved index order within train/validation"
+  ],
+  "counts": {
+    "train": {
+      "before": 90000,
+      "after": 88936,
+      "removed": 1064,
+      "FAKE": 43936,
+      "REAL": 45000
+    },
+    "validation": {
+      "before": 10000,
+      "after": 9766,
+      "removed": 234,
+      "FAKE": 4766,
+      "REAL": 5000
+    },
+    "test": {
+      "before": 20000,
+      "after": 20000,
+      "removed": 0,
+      "FAKE": 10000,
+      "REAL": 10000
+    }
+  },
+  "removal_reasons": {
+    "train": {
+      "matches_original_test": 338,
+      "repeat_within_partition": 726
+    },
+    "validation": {
+      "matches_original_test": 40,
+      "matches_clean_training": 185,
+      "repeat_within_partition": 9
+    }
+  },
+  "unique_hash_overlaps_between_splits": {
+    "train vs validation": 0,
+    "train vs test": 0,
+    "validation vs test": 0
+  },
+  "repeated_images_within_split": {
+    "train": 0,
+    "validation": 0,
+    "test": 38
+  },
+  "verified_images": 120000,
+  "limitations": [
+    "Exact decoded pixel duplicates only; near-duplicates not checked",
+    "Original test retains repeated content; counts are not perfectly balanced after cleanup",
+    "Mirror correspondence with original release not independently verified"
+  ]
+}

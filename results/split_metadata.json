@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "validation_fraction": 0.1,
+  "counts": {
+    "train": {
+      "FAKE": 45000,
+      "REAL": 45000
+    },
+    "validation": {
+      "FAKE": 5000,
+      "REAL": 5000
+    },
+    "test": {
+      "FAKE": 10000,
+      "REAL": 10000
+    }
+  },
+  "index_spaces": {
+    "train_idx": "original train",
+    "val_idx": "original train",
+    "test_idx": "original test"
+  },
+  "source": {
+    "repository": "dragonintelligence/CIFAKE-image-dataset",
+    "revision": "6eebd6090fe3c0d9d44f899a25f0a34e3c2dad31",
+    "labels": {
+      "0": "FAKE",
+      "1": "REAL"
+    },
+    "splits": {
+      "train": {
+        "rows": 100000,
+        "fingerprint": "b0320f529b5240fa"
+      },
+      "test": {
+        "rows": 20000,
+        "fingerprint": "992748872887b659"
+      }
+    },
+    "provenance_note": "Community mirror; correspondence with original Kaggle rows not independently verified."
+  },
+  "indices_sha256": "02c2e7b496fcc66e5b70d5d851a924faf7750a36e345c91be69e5bd4e2257973"
+}

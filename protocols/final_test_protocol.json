@@ -1,0 +1,155 @@
+{
+  "version": "1.0",
+  "status": "finalized_before_test_evaluation",
+  "finalized_at": "2026-10-19T15:23:22.426607+09:00",
+  "source": {
+    "repository": "dragonintelligence/CIFAKE-image-dataset",
+    "revision": "6eebd6090fe3c0d9d44f899a25f0a34e3c2dad31",
+    "labels": {
+      "0": "FAKE",
+      "1": "REAL"
+    },
+    "splits": {
+      "train": {
+        "rows": 100000,
+        "fingerprint": "b0320f529b5240fa"
+      },
+      "test": {
+        "rows": 20000,
+        "fingerprint": "992748872887b659"
+      }
+    },
+    "provenance_note": "Community mirror; correspondence with original Kaggle rows not independently verified."
+  },
+  "clean_indices_sha256": "dc95788e7de8c5d0a32d9613fd2d8208d286694877ab03e3dc712604b22430a9",
+  "checkpoints": {
+    "cnn": {
+      "path": "checkpoints/cnn/best.pt",
+      "sha256": "af1d9d165fdf8447aa4ca2b4aa4943938109d282bd95b83b98de6fd745a018e5"
+    },
+    "mobilenet": {
+      "path": "checkpoints/mobilenet/best.pt",
+      "sha256": "b302506364f3d190ef265249453914dae52e65a73eff7e84a11e6414b006a223"
+    }
+  },
+  "labels": {
+    "0": "FAKE",
+    "1": "REAL"
+  },
+  "test_partition": {
+    "primary": "all original 20,000 test rows, in original order",
+    "images": 20000,
+    "FAKE": 10000,
+    "REAL": 10000,
+    "known_extra_exact_repeat_rows": 38,
+    "sensitivity": "Additionally report metrics on one row per decoded RGB SHA-256 hash, keeping lowest original test index; expected 19,962 unique images; flag any discrepancy",
+    "no_test_access_during_this_analysis": true
+  },
+  "conditions": [
+    {
+      "name": "original",
+      "family": "original",
+      "strength": 0
+    },
+    {
+      "name": "jpeg_q90",
+      "family": "jpeg",
+      "strength": 90
+    },
+    {
+      "name": "jpeg_q70",
+      "family": "jpeg",
+      "strength": 70
+    },
+    {
+      "name": "jpeg_q50",
+      "family": "jpeg",
+      "strength": 50
+    },
+    {
+      "name": "blur_r0.5",
+      "family": "blur",
+      "strength": 0.5
+    },
+    {
+      "name": "blur_r1.0",
+      "family": "blur",
+      "strength": 1.0
+    },
+    {
+      "name": "blur_r1.5",
+      "family": "blur",
+      "strength": 1.5
+    }
+  ],
+  "jpeg": {
+    "implementation": "Pillow JPEG encode/decode in memory",
+    "quality": [
+      90,
+      70,
+      50
+    ],
+    "subsampling": "4:2:0 (subsampling=2)",
+    "optimize": false,
+    "progressive": false
+  },
+  "blur": {
+    "implementation": "Pillow ImageFilter.GaussianBlur",
+    "radius_pixels": [
+      0.5,
+      1.0,
+      1.5
+    ],
+    "note": "Pillow approximates Gaussian filtering with extended box filters; radius specifies standard deviation"
+  },
+  "order": "Independent transformation of original 32x32 RGB pixels, then each saved model's preprocessing",
+  "preprocessing": {
+    "cnn": "float32 /127.5 -1, native 32x32",
+    "mobilenet": "saved ImageNet transforms: resize 256, center crop 224, ImageNet normalization"
+  },
+  "decision_rule": "two-logit argmax, no threshold tuning; eval and inference mode; no augmentation or retraining",
+  "primary_estimands": "MobileNet minus CNN accuracy difference at each of seven fixed conditions; report all seven",
+  "secondary_metrics": [
+    "each model accuracy and macro F1",
+    "FAKE and REAL recall",
+    "confusion matrix",
+    "predicted class proportions",
+    "drops relative to original",
+    "paired correctness transitions"
+  ],
+  "test_bootstrap": {
+    "replicates": 20000,
+    "seed": 42,
+    "confidence_level": 0.95,
+    "method": "paired percentile bootstrap by original-image exact-content hash cluster",
+    "rationale": "Original test has repeated content; resampling repeated rows independently would ignore clustering",
+    "algorithm": "Group original test rows by decoded RGB SHA-256. Draw G cluster IDs with replacement per replicate. Include all member rows with cluster multiplicity; compute row-weighted metrics with the resulting replicate denominator. Same cluster draw for both models and all seven conditions. Groups are defined on original images, not degraded pixels.",
+    "unique_test_sensitivity": "On the unique-image test, resample its unique images in pairs across models/conditions",
+    "multiplicity": "Report pointwise 95% CIs and Bonferroni percentile intervals at individual confidence 1-0.05/7 for the seven primary comparisons; no unadjusted seven-comparison significance claim",
+    "uncertainty_scope": "Test sampling uncertainty conditional on fitted models; not training-seed variability"
+  },
+  "integrity": "Verify source revision/fingerprints, clean indices, both checkpoint hashes, label order, preprocessing and codec versions before test; verify checkpoints and model state unchanged afterward",
+  "codec_versions": {
+    "Pillow": "13.0.0",
+    "jpeg_codec": "6.2"
+  },
+  "execution": {
+    "batch_size": 128,
+    "preferred_device": "mps",
+    "seed": 42,
+    "record_environment_and_source_snapshots": true
+  },
+  "reporting": "Save all paired per-row predictions, complete condition tables, confidence intervals, class metrics, and plots; do not report only favorable conditions",
+  "no_post_test_tuning": "Do not change weights, thresholds, corruption levels, preprocessing, endpoints or stopping rules after test results. Any amendment must be separately versioned and declared before test access; follow-up analyses labeled exploratory.",
+  "limitations": [
+    "Validation selected checkpoints and informed protocol, so validation intervals are exploratory",
+    "Models differ in pretraining and preprocessing; comparison is between complete pipelines",
+    "Single training seed; no claim about training variability",
+    "Near-duplicates not checked",
+    "Mirror correspondence with original release unverified; no direct published-benchmark comparability claim"
+  ],
+  "portable_export": {
+    "original_protocol_sha256": "47085a08ef0573b6cf2e4968928b47900a05571f653c88946439ccaa3766f812",
+    "note": "Repository-relative checkpoint paths replace local absolute paths. All experimental settings, checkpoint hashes, and original finalization time are unchanged."
+  }
+}

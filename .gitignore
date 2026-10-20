@@ -1,0 +1,31 @@
+# Local environments and downloaded data
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+
+# Keep only the reproducible cleaned index archive
+data/*
+!data/.gitkeep
+!data/split_indices_clean.npz
+notebooks/*
+!notebooks/.gitkeep
+
+# Publish compact summaries and figures, not timestamped runs or logs
+results/*
+!results/summary/
+!results/figures/
+!results/dataset_source.json
+!results/cleanup_summary.json
+!results/split_metadata.json
+
+# Model weights stay local
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/*
+!checkpoints/README.md
