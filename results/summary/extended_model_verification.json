@@ -1,0 +1,43 @@
+{
+  "cifake_source_and_clean_indices_unchanged": true,
+  "original_study_artifacts_unchanged": true,
+  "test_images_loaded_or_evaluated": false,
+  "original_results_preserved": {
+    "/Users/yaminmyataung/Documents/ChatGPT/Big data project/results/cnn/20261019_144313_889242/best.pt": "af1d9d165fdf8447aa4ca2b4aa4943938109d282bd95b83b98de6fd745a018e5",
+    "/Users/yaminmyataung/Documents/ChatGPT/Big data project/results/mobilenet/20261019_144842_105594/best.pt": "b302506364f3d190ef265249453914dae52e65a73eff7e84a11e6414b006a223",
+    "/Users/yaminmyataung/Documents/ChatGPT/Big data project/protocols/final_test_protocol.json": "3c6f721c4b86d749c75ad7d3279e7cd051345dc5ee065ff2865b2d97475f6be9",
+    "/Users/yaminmyataung/Documents/ChatGPT/Big data project/output/pdf/CIFAKE_Final_Project_Report.pdf": "39ad388026800c68198ef92b822e5d847964223c0aea4882ed628233527d2d22",
+    "/Users/yaminmyataung/Documents/ChatGPT/Big data project/results/test/20261123_171216_821719/paired_predictions.npz": "f77bbfa76b88883311748c1c1145a5330f58967f0d3e10a75fd4f4b1e5594acf",
+    "/Users/yaminmyataung/Documents/ChatGPT/Big data project/results/test/20261123_171216_821719/metrics.json": "491361e01072ae92bb18fcd6273da8a6dda4dcddead5311107731901518ae772"
+  },
+  "all_56_condition_metric_rows_recomputed": true,
+  "all_6_checkpoints_strict_reload_and_best_loss_verified": true,
+  "all_new_model_backbones_identical_across_classifier_seeds": true,
+  "all_validation_prediction_indices_and_labels_verified": true,
+  "all_development_summary_scores_recomputed": true,
+  "full_image_pipeline": {
+    "device": "mps",
+    "partition": "cleaned validation",
+    "models": {
+      "resnet18": {
+        "rows": 9766,
+        "predictions_match_exactly": true
+      },
+      "efficientnet_b0": {
+        "rows": 9766,
+        "predictions_match_exactly": true
+      }
+    },
+    "test_images_loaded_or_evaluated": false
+  },
+  "checkpoint_sha256": {
+    "results/model_extension/20261126_124345_372083/efficientnet_b0/seed_42/best.pt": "75d6123bf44ac445b01424e184afd7c9698a863ed5a40984510abc7564d8db2e",
+    "results/model_extension/20261126_124345_372083/efficientnet_b0/seed_43/best.pt": "93ee0a39acc94616d190fd28f021216cbfb7b5b7d096ee28fc5a433fe12aa7a2",
+    "results/model_extension/20261126_124345_372083/efficientnet_b0/seed_44/best.pt": "d8cfc70f24c2b286a858627be50f045aaa688f465bd5eab552c20618b56ea462",
+    "results/model_extension/20261126_124345_372083/resnet18/seed_42/best.pt": "3118ea28f3d472fbd02b449800edfa79bc41138a3e286966b9377c04f1820017",
+    "results/model_extension/20261126_124345_372083/resnet18/seed_43/best.pt": "391ba01e00370f857883e3fe7e1bd0263fd3b6ef571601b7e92ffb0b2c4e8dae",
+    "results/model_extension/20261126_124345_372083/resnet18/seed_44/best.pt": "94d7b2a972c77e406cecf98a6edcfd341e86bc58b20f38ce2f556e15e1173bbf"
+  },
+  "run_directory": "results/model_extension/20261126_124345_372083",
+  "automated_tests_passed": 6
+}

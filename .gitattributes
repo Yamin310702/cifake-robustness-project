@@ -1,0 +1,7 @@
+# Preserve generated artifacts as binary files, including ASCII-heavy PDFs.
+*.pdf binary
+*.png binary
+*.npz binary
+
+# Markdown reports may contain trailing line-break spaces and blank final lines.
+*.md whitespace=-blank-at-eol,-blank-at-eof

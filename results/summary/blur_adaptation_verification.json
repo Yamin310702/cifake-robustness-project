@@ -1,0 +1,100 @@
+{
+  "run": "results/blur_adaptation/20261127_064735_876332",
+  "independently_recomputed_condition_rows": 91,
+  "checkpoints_and_constrained_selection_verified": [
+    {
+      "strategy": "clean_continue",
+      "seed": 42,
+      "selected_epoch": 0,
+      "epochs_completed": 5,
+      "clean_accuracy": 0.9558672946958837,
+      "clean_floor": 0.9458672946958837,
+      "path": "results/blur_adaptation/20261127_064735_876332/clean_continue/seed_42/best.pt",
+      "sha256": "01ee67188a4cb71fedfef18929ac2e3327ba4c939b09bfed896dedb71c2a7f40"
+    },
+    {
+      "strategy": "clean_continue",
+      "seed": 43,
+      "selected_epoch": 0,
+      "epochs_completed": 5,
+      "clean_accuracy": 0.9571984435797666,
+      "clean_floor": 0.9471984435797666,
+      "path": "results/blur_adaptation/20261127_064735_876332/clean_continue/seed_43/best.pt",
+      "sha256": "1b5ff191f13bc017a797acc9bf5d30861905d44dff9cef3a00171f7dde0def0d"
+    },
+    {
+      "strategy": "clean_continue",
+      "seed": 44,
+      "selected_epoch": 0,
+      "epochs_completed": 5,
+      "clean_accuracy": 0.9545361458120009,
+      "clean_floor": 0.9445361458120008,
+      "path": "results/blur_adaptation/20261127_064735_876332/clean_continue/seed_44/best.pt",
+      "sha256": "4a4bbb0d1f7c94354f75a542478f43ff631c2bd444112580f384250d8e2919dd"
+    },
+    {
+      "strategy": "blur_ce",
+      "seed": 42,
+      "selected_epoch": 5,
+      "epochs_completed": 10,
+      "clean_accuracy": 0.952078640180217,
+      "clean_floor": 0.9458672946958837,
+      "path": "results/blur_adaptation/20261127_064735_876332/blur_ce/seed_42/best.pt",
+      "sha256": "36a4264370c9a3166911f449e395b6422c313ab97a9ad81f4a3632098ceaed19"
+    },
+    {
+      "strategy": "blur_ce",
+      "seed": 43,
+      "selected_epoch": 7,
+      "epochs_completed": 12,
+      "clean_accuracy": 0.9560720868318656,
+      "clean_floor": 0.9471984435797666,
+      "path": "results/blur_adaptation/20261127_064735_876332/blur_ce/seed_43/best.pt",
+      "sha256": "c45265d58e402c5a25cac45c176dfbd020c54a893bde2ab688cad00e0c1a2fc2"
+    },
+    {
+      "strategy": "blur_ce",
+      "seed": 44,
+      "selected_epoch": 9,
+      "epochs_completed": 14,
+      "clean_accuracy": 0.9510546795003072,
+      "clean_floor": 0.9445361458120008,
+      "path": "results/blur_adaptation/20261127_064735_876332/blur_ce/seed_44/best.pt",
+      "sha256": "ac429693dddf95ce41f12c9a4b889ef14576cdb6f8c08dd53eb804669698fc44"
+    },
+    {
+      "strategy": "blur_consistency",
+      "seed": 42,
+      "selected_epoch": 11,
+      "epochs_completed": 15,
+      "clean_accuracy": 0.9495187384804423,
+      "clean_floor": 0.9458672946958837,
+      "path": "results/blur_adaptation/20261127_064735_876332/blur_consistency/seed_42/best.pt",
+      "sha256": "0317e88686d399b211a8b018bb8ac767dc7f09fe070391888be1c325c0ca10a0"
+    },
+    {
+      "strategy": "blur_consistency",
+      "seed": 43,
+      "selected_epoch": 14,
+      "epochs_completed": 15,
+      "clean_accuracy": 0.9539217694040549,
+      "clean_floor": 0.9471984435797666,
+      "path": "results/blur_adaptation/20261127_064735_876332/blur_consistency/seed_43/best.pt",
+      "sha256": "5c7e741d69a0c9d4b1c74f0c768d4d3638ce60422a3bdc661edb859b31dec3a1"
+    },
+    {
+      "strategy": "blur_consistency",
+      "seed": 44,
+      "selected_epoch": 13,
+      "epochs_completed": 15,
+      "clean_accuracy": 0.9493139463444604,
+      "clean_floor": 0.9445361458120008,
+      "path": "results/blur_adaptation/20261127_064735_876332/blur_consistency/seed_44/best.pt",
+      "sha256": "afcf810eeb5a65839d34289dacdc4b2e68a78d983f2b5501754f223631c6715a"
+    }
+  ],
+  "original_artifacts_unchanged_before_export": true,
+  "matched_blur_schedules_verified": true,
+  "blur_score_intervals_checked": true,
+  "no_new_test_evaluation": true
+}

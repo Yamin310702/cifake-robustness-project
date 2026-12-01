@@ -1,6 +1,7 @@
 # Local environments and downloaded data
 .venv/
 .cache/
+tmp/
 __pycache__/
 *.py[cod]
 .DS_Store

@@ -1,0 +1,71 @@
+{
+  "run": "results/custom_architecture/20261127_024102_959385",
+  "all_condition_rows_recomputed": 56,
+  "checkpoints_strict_reload_and_best_loss_verified": [
+    {
+      "model": "rgb_only",
+      "seed": 42,
+      "parameters": 167298,
+      "best_epoch": 8,
+      "epochs_completed": 13,
+      "validation_loss": 0.1316556944213342,
+      "path": "results/custom_architecture/20261127_024102_959385/rgb_only/seed_42/best.pt",
+      "sha256": "faad709943e9ad930e2a056973ac268a5eda33a474cfd370c6541788fb51500b"
+    },
+    {
+      "model": "rgb_only",
+      "seed": 43,
+      "parameters": 167298,
+      "best_epoch": 8,
+      "epochs_completed": 13,
+      "validation_loss": 0.1286782462553438,
+      "path": "results/custom_architecture/20261127_024102_959385/rgb_only/seed_43/best.pt",
+      "sha256": "20da7c1b486847a79f39388e911c3abae7b760907d9c476582e8fd1099f7a9b3"
+    },
+    {
+      "model": "rgb_only",
+      "seed": 44,
+      "parameters": 167298,
+      "best_epoch": 9,
+      "epochs_completed": 14,
+      "validation_loss": 0.13394013169894275,
+      "path": "results/custom_architecture/20261127_024102_959385/rgb_only/seed_44/best.pt",
+      "sha256": "62bce20ae7ba3e1b9e93792f37d3f10b7ed9e7082872963e82a891f656f72448"
+    },
+    {
+      "model": "rgb_frequency",
+      "seed": 42,
+      "parameters": 256386,
+      "best_epoch": 11,
+      "epochs_completed": 16,
+      "validation_loss": 0.12197574113154055,
+      "path": "results/custom_architecture/20261127_024102_959385/rgb_frequency/seed_42/best.pt",
+      "sha256": "20602b3630dbcd1878502aee36be33f7938eae177ea278548f142500c373821e"
+    },
+    {
+      "model": "rgb_frequency",
+      "seed": 43,
+      "parameters": 256386,
+      "best_epoch": 9,
+      "epochs_completed": 14,
+      "validation_loss": 0.11844390175417265,
+      "path": "results/custom_architecture/20261127_024102_959385/rgb_frequency/seed_43/best.pt",
+      "sha256": "b6fa915d98c23ff3b91ba70d86d429a132cbe1edefccbacd600b864d72d2f022"
+    },
+    {
+      "model": "rgb_frequency",
+      "seed": 44,
+      "parameters": 256386,
+      "best_epoch": 8,
+      "epochs_completed": 13,
+      "validation_loss": 0.12410329693339776,
+      "path": "results/custom_architecture/20261127_024102_959385/rgb_frequency/seed_44/best.pt",
+      "sha256": "e147becb11b864c6a3ad00e384af343bea51f23a3bdcab5163241de4b052216e"
+    }
+  ],
+  "validation_labels_and_indices_verified": true,
+  "protected_originals_unchanged": true,
+  "rgb_frequency_gate_and_classifier_weights_changed_from_initialization": true,
+  "analysis_manifest_and_custom_exports_intentionally_updated": true,
+  "new_test_images_loaded_or_evaluated": false
+}
