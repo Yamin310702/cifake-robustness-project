@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-12-03T19:31:21.134618+09:00",
+  "files": {
+    "src/22_research_questions_validation.py": "ca0ae6ca93a04641d5b144b496d55c24d51a6c93add093ac180efa8e7cbdc34c",
+    "src/23_analyze_research_questions.py": "34c91755f57f5f2a7951b0dc564104bc27d0e734c9becb752fa58ea325bec67d",
+    "src/research_comparison.py": "a74878e8f048c79913b9845c0408324bd4c40ab5e2f23a3002343727ef4a230c",
+    "tests/test_research_comparison.py": "e0443a4eb28101b5a8a624e11e11a157672a7b44f76f0f865768350a1ee6e0f8",
+    "docs/RESEARCH_QUESTIONS_PLAN.md": "56e50c455f3d28f0e679302bef9a88f8a172e3701abac88f1eeb816c93aa9128",
+    "docs/RESEARCH_QUESTIONS_RESULTS.md": "821b40b7335cd296afd029f43cb53d5459cd32294365e7bb70c85b09327ed96a",
+    "results/summary/research_questions_intervals.csv": "b0e83afd4074853d5e070f793d1f237d64e421a52c83055c314be9ad6dd7c0ad",
+    "results/summary/research_questions_training_metadata.csv": "30131ce52d735d63db6e10ba5e29c41f686173827bf4356980e6caa2d6229dda",
+    "results/summary/research_questions_verification.json": "05317b206c5c2780f54a8d4f03ec9f6f034e9000be8084fe0e9696d9257941cf",
+    "results/summary/research_questions_group_summary.csv": "3a8e9bd7e06866c62440449938db07fb09825f289cc3248e9e80c7d8ce1244ea",
+    "results/summary/research_questions_seed_variability.csv": "96530e5a77b1f1ac1b86029881f50789c6848f4abada87bce1ba876a1152fee0",
+    "results/summary/research_questions_conditions.csv": "f2bd9154bc9ebf50646ab5fa215bef4687eb59ace1b95b626d9d098643edccea",
+    "results/figures/research_questions_rq2.png": "328b21e51186287b709ce352b2f902145407da433b0871459ab007d0ef21b718",
+    "results/figures/research_questions_rq1.png": "33f39c5bafbd11e2da23d3e097f6f94f83eeee9abf3af5c41cc967d23513b2a6"
+  },
+  "run": "/Users/yaminmyataung/Documents/ChatGPT/Big data project/results/research_questions/20261203_182609_187999",
+  "original_manifest_unchanged": true
+}

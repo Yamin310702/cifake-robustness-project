@@ -1,0 +1,18 @@
+model,seed,selected_epoch,maximum_epochs,patience,learning_rate,batch_size,initialization,checkpoint_sha256
+cnn,42,8,15,3,0.001,128,random; all weights trained,af1d9d165fdf8447aa4ca2b4aa4943938109d282bd95b83b98de6fd745a018e5
+mobilenet,42,5,15,3,0.001,128,ImageNet; frozen backbone,b302506364f3d190ef265249453914dae52e65a73eff7e84a11e6414b006a223
+resnet18,42,12,15,3,0.001,128,ImageNet; frozen backbone,5f6aac290ec58482e788e97cd630326a6315c0a778c3fb554edc5eaa0696b44a
+resnet18,43,9,15,3,0.001,128,ImageNet; frozen backbone,21b2a1c7dd967e2ccc441f74807bcc22225e75d9850b881d9af7d7a85bbb9175
+resnet18,44,9,15,3,0.001,128,ImageNet; frozen backbone,7f9c1a34d47d48d5554c0abb1b5859f31a04852a9a2ac0d45eb9de92fa703383
+efficientnet_b0,42,6,15,3,0.001,128,ImageNet; frozen backbone,3224ce47ecbc5b58e2f24a9f82f80fa344a020f3c064d1e1217c0d87005b7ee1
+efficientnet_b0,43,7,15,3,0.001,128,ImageNet; frozen backbone,df9e44ebffda9d34f3fd18cf066d3c74c2a2536cbe596450616d9f5767cf6e0c
+efficientnet_b0,44,4,15,3,0.001,128,ImageNet; frozen backbone,25d42bc8e4acf766b9362db87abeb94c7f9223923041501a84a68e63c6b99277
+source_original,42,11,30,5,0.001,128,random; all weights trained,20602b3630dbcd1878502aee36be33f7938eae177ea278548f142500c373821e
+source_original,43,9,30,5,0.001,128,random; all weights trained,b6fa915d98c23ff3b91ba70d86d429a132cbe1edefccbacd600b864d72d2f022
+source_original,44,8,30,5,0.001,128,random; all weights trained,e147becb11b864c6a3ad00e384af343bea51f23a3bdcab5163241de4b052216e
+blur_ce,42,5,15,5,0.0001,128,matched source checkpoint,36a4264370c9a3166911f449e395b6422c313ab97a9ad81f4a3632098ceaed19
+blur_ce,43,7,15,5,0.0001,128,matched source checkpoint,c45265d58e402c5a25cac45c176dfbd020c54a893bde2ab688cad00e0c1a2fc2
+blur_ce,44,9,15,5,0.0001,128,matched source checkpoint,ac429693dddf95ce41f12c9a4b889ef14576cdb6f8c08dd53eb804669698fc44
+blur_consistency,42,11,15,5,0.0001,128,matched source checkpoint,0317e88686d399b211a8b018bb8ac767dc7f09fe070391888be1c325c0ca10a0
+blur_consistency,43,14,15,5,0.0001,128,matched source checkpoint,5c7e741d69a0c9d4b1c74f0c768d4d3638ce60422a3bdc661edb859b31dec3a1
+blur_consistency,44,13,15,5,0.0001,128,matched source checkpoint,afcf810eeb5a65839d34289dacdc4b2e68a78d983f2b5501754f223631c6715a

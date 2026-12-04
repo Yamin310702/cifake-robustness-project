@@ -19,6 +19,7 @@ notebooks/*
 results/*
 !results/summary/
 !results/figures/
+!results/experiments/
 !results/dataset_source.json
 !results/cleanup_summary.json
 !results/split_metadata.json

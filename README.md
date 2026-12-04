@@ -147,8 +147,13 @@ This compares complete pipelines with different preprocessing and pretraining, r
 - [Model comparison](docs/MODEL_COMPARISON.md)
 - [Robustness results](docs/ROBUSTNESS_REPORT.md)
 - [Statistical and error analysis](docs/STATISTICAL_ERROR_ANALYSIS.md)
+- [Custom-model blur adaptation](docs/BLUR_ADAPTATION_RESULTS.md)
+- [Motion and defocus transfer](docs/MOTION_DEFOCUS_RESULTS.md)
+- [Blur followed by JPEG](docs/COMBINED_DEGRADATION_RESULTS.md)
+- [Five-pipeline comparison and custom-CNN improvement](docs/RESEARCH_QUESTIONS_RESULTS.md)
 - [Final held-out test protocol](docs/FINAL_TEST_PROTOCOL.md)
 - [Summary metrics](results/summary/)
+- [All experiment/result archives](results/experiments/)
 - [Checkpoint information](checkpoints/README.md)
 
 Dataset source: [community Hugging Face mirror](https://huggingface.co/datasets/dragonintelligence/CIFAKE-image-dataset), pinned to revision `6eebd6090fe3c0d9d44f899a25f0a34e3c2dad31`. Original reference: [CIFAKE on Kaggle](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images). Images are downloaded from the source rather than redistributed in this repository.
@@ -331,3 +336,129 @@ python src/17_analyze_blur_adaptation.py --run "$BLUR_RUN"
 
 Results are in `docs/BLUR_ADAPTATION_RESULTS.md`, with tables/figures using the
 `blur_adaptation_` prefix. Every run remains in its own timestamped directory.
+
+## Frozen-model transfer to motion and defocus blur
+
+The [fixed evaluation plan](docs/MOTION_DEFOCUS_PLAN.md) tests whether the
+Gaussian-trained custom models transfer to different synthetic blur families.
+It preserves the same CIFAKE validation rows and checkpoints: no retraining,
+threshold fitting or new test evaluation. Motion uses lengths 3/5/7 at angles
+0/45/90 degrees; defocus uses disk radii 1/2/3. They are controlled synthetic
+operators, not the exact CIFAR-C implementation or matched physical severities.
+
+```sh
+python -m unittest discover -s tests -v
+python src/18_motion_defocus_validation.py --preview-only
+python src/18_motion_defocus_validation.py --device mps
+OPTICAL_RUN=$(python -c 'import json; print(json.load(open("results/motion_defocus/latest_run.json"))["run_directory"])')
+python src/19_analyze_motion_defocus.py --run "$OPTICAL_RUN"
+```
+
+The scripts require the previously generated custom-model, Gaussian-adaptation
+and MobileNet checkpoint/prediction archives; those remain local and are not
+bundled in Git. New runs preserve all prior artifacts. Reports are exported to
+`docs/MOTION_DEFOCUS_RESULTS.md`, with per-angle metrics, class recalls,
+paired image-bootstrap intervals and three-seed variability. These new blur
+families were absent from Gaussian-adaptation training, but validation images
+were already used for development; this is exploratory transfer evidence.
+
+## Blur followed by JPEG sharing simulation
+
+The [compound-degradation plan](docs/COMBINED_DEGRADATION_PLAN.md) applies blur
+first and JPEG quality 70/50 second at native 32x32. It includes three Gaussian
+radii, three motion angles at support 5, and three defocus radii, yielding 18
+compound conditions. Frozen checkpoints are compared with matched blur-only,
+JPEG-only and clean controls. Spectra are recomputed from final decoded JPEG
+pixels. Previously saved controls are verified through fresh clean inference
+and fixed balanced control probes, with full recomputation on any probe drift.
+
+```sh
+python -m unittest discover -s tests -v
+python src/20_combined_degradation_validation.py --preview-only
+python src/20_combined_degradation_validation.py --device mps
+COMPOUND_RUN=$(python -c 'import json; print(json.load(open("results/combined_degradation/latest_run.json"))["run_directory"])')
+python src/21_analyze_combined_degradation.py --run "$COMPOUND_RUN"
+```
+
+Generate the prior motion/defocus and Gaussian-adaptation runs first; checkpoint
+and prediction archives stay local. This phase performs no training or new test
+evaluation. It is an exploratory synthetic sharing-chain simulation, not a
+collected real-camera/social-platform evaluation. The report is exported to
+`docs/COMBINED_DEGRADATION_RESULTS.md`, with per-condition metrics, losses and
+recoveries, three-seed variability and paired accuracy intervals.
+
+## Research questions: five pipelines and custom-CNN robustness
+
+The [fixed plan](docs/RESEARCH_QUESTIONS_PLAN.md) separates two questions:
+
+1. Which original clean-trained pipeline performs better: SmallCNN,
+   MobileNetV3-Small, ResNet18, EfficientNet-B0 or the custom RGB/frequency CNN?
+2. Does Gaussian-blur training, with or without consistency, improve the same
+   custom CNN?
+
+The completed comparison covers 37 conditions on the same 9,766 validation
+images: clean, JPEG, Gaussian/motion/defocus blur, and blur followed by JPEG.
+It contains 17 saved checkpoints and 629 model/seed/condition rows. Primary
+comparisons use seed 42; available seeds 43/44 are reported separately.
+All original checkpoints and earlier test outputs remain unchanged.
+
+| Original clean-trained pipeline | Clean accuracy | Balanced degraded accuracy |
+| --- | ---: | ---: |
+| SmallCNN | 94.88% | 71.90% |
+| MobileNetV3-Small | 95.46% | 74.70% |
+| ResNet18 | 89.47% | 71.23% |
+| EfficientNet-B0 | 91.54% | 78.49% |
+| Custom RGB/frequency CNN | 95.59% | 69.15% |
+
+| Custom-CNN training | Clean accuracy | Balanced degraded accuracy |
+| --- | ---: | ---: |
+| Original | 95.59% | 69.15% |
+| Gaussian blur CE | 95.21% | 89.00% |
+| Gaussian blur CE + consistency | 94.95% | 89.71% |
+
+Balanced degraded accuracy gives each of seven degradation families equal
+weight and excludes clean images. It is a chosen development summary, not an
+estimate of deployment accuracy. Transfer models have frozen ImageNet features
+and different preprocessing, so RQ1 compares saved pipelines rather than an
+isolated architecture effect. Motion/defocus/JPEG are evaluation conditions;
+only Gaussian blur was used for the custom-model adaptation training.
+
+```sh
+python -m unittest discover -s tests -v
+python src/22_research_questions_validation.py --device mps
+python src/23_analyze_research_questions.py
+```
+
+Generate the earlier training, Gaussian robustness, motion/defocus and compound
+runs first. The scripts use their saved checkpoints and prediction archives;
+they complete missing inference without retraining. On CPU-only systems use
+`--device cpu`. Interrupted evaluations can resume using
+`--resume results/research_questions/<run>`; an archive is replaced only after
+its new contents have been written completely.
+
+The [full report](docs/RESEARCH_QUESTIONS_RESULTS.md) includes macro-F1, per-class
+recall, prediction bias, selected epochs, seed variation and 10,000-resample
+paired intervals. RQ1/RQ2 comparisons are exploratory validation results; no
+new held-out test images were evaluated. The raw predictions, bootstrap samples
+and original run metadata are downloadable in [experiment bundles](results/experiments/).
+
+## Complete experiment archives and publication integrity
+
+The [archive index](results/experiments/README.md) includes dataset-preparation
+reports/execution logs and completed current/historical runs for CNN, MobileNet,
+validation robustness, statistical analysis, the locked original test, extra
+backbones, custom architecture, Gaussian adaptation, motion/defocus, compound
+degradations and the two research questions. Model weights, feature caches,
+downloaded dataset images and virtual environments remain local.
+
+Each ZIP/member has a SHA-256 digest in the [archive manifest](results/experiments/manifest.json).
+The [current publication manifest](results/summary/publication_manifest.json)
+records the repository snapshot's file hashes. Earlier `artifact_manifest.json`
+files are preserved historical phase snapshots; their recorded README hashes
+refer to those earlier publication versions.
+
+To rebuild archive bundles from the existing local run folders:
+
+```sh
+python scripts/package_experiment_results.py
+```

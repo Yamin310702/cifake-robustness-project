@@ -1,0 +1,9 @@
+{
+  "metric_rows_verified": 300,
+  "checkpoint_hashes_verified": 10,
+  "control_probe_mismatches": 0,
+  "all_summaries_and_interval_quantiles_verified": true,
+  "original_artifacts_unchanged": true,
+  "no_retraining": true,
+  "no_test_evaluation": true
+}
