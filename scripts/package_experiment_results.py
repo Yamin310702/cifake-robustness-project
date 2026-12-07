@@ -1,7 +1,7 @@
 """Publish auditable result bundles without dataset caches or model weights.
 
-Run from any directory after the local experiment runs have completed. Earlier
-historical runs are retained alongside the latest runs; their status is explicit.
+Publish pre-proposal work plus the source, training and evaluation runs required
+by RQ1/RQ2. Out-of-scope local studies remain on disk but are not bundled.
 Only existing output files are copied. This does not train or evaluate models.
 """
 from hashlib import sha256
@@ -14,9 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / 'results'
 OUTPUT = RESULTS / 'experiments'
 ALLOWED = {'.json', '.csv', '.npz', '.png', '.md', '.log', '.txt', '.py', '.pdf', '.sha256'}
-STAGES = ['cnn', 'mobilenet', 'robustness', 'analysis', 'test', 'model_extension',
+STAGES = ['cnn', 'mobilenet', 'robustness', 'analysis', 'model_extension',
           'custom_architecture', 'blur_adaptation', 'motion_defocus',
           'combined_degradation', 'research_questions']
+PROPOSAL_CUTOFF = '20261022'
+SCOPES = {**{s:'pre-proposal' for s in ['cnn','mobilenet','robustness','analysis']},
+          'model_extension':'RQ1 source models', 'custom_architecture':'RQ1 custom model / RQ2 source',
+          'blur_adaptation':'RQ2 training', 'motion_defocus':'RQ1/RQ2 evaluation conditions',
+          'combined_degradation':'RQ1/RQ2 evaluation conditions', 'research_questions':'RQ1/RQ2 consolidated results'}
 TOKEN = re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|hf_[A-Za-z0-9]{30,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)')
 
 
@@ -63,9 +68,9 @@ def bundle(filename, files):
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     entries = []
-    prep = [(str(p.relative_to(RESULTS)), p) for p in sorted(RESULTS.glob('*.json'))]
-    prep += [(str(p.relative_to(RESULTS)), p) for p in eligible(RESULTS/'logs')]
-    entries.append(dict(stage='preparation_and_execution_logs', run='snapshot', latest=True,
+    prep = [(str(p.relative_to(RESULTS)), p) for p in sorted(RESULTS.glob('*.json')) if p.name!='test_preflight.json']
+    prep += [(str(p.relative_to(RESULTS)), p) for p in eligible(RESULTS/'logs') if not p.name.startswith('11_')]
+    entries.append(dict(stage='preparation_and_execution_logs', scope='pre-proposal + RQ1/RQ2 execution logs', run='snapshot', latest=True,
                         status='archived reports and execution logs',
                         **bundle('preparation_and_execution_logs.zip', prep)))
     for stage in STAGES:
@@ -77,38 +82,46 @@ def main():
         for run in sorted(directory.iterdir()):
             if not run.is_dir() or not (run/'config.json').exists():
                 continue
+            # Retain historical pre-proposal runs, but only the selected later
+            # source run for each research-question stage.
+            if run.resolve()!=latest and run.name[:8]>=PROPOSAL_CUTOFF:
+                continue
             progress = json_file(run/'progress.json') if (run/'progress.json').exists() else {}
             config = json_file(run/'config.json')
             if progress.get('status') not in ['complete', None] or config.get('smoke_test'):
                 continue
             files = [(str(p.relative_to(run)), p) for p in eligible(run)]
-            entries.append(dict(stage=stage, run=run.name, latest=run.resolve()==latest,
+            entries.append(dict(stage=stage, scope=SCOPES[stage], run=run.name, latest=run.resolve()==latest,
                                 status=progress.get('status', 'archived analysis'),
                                 **bundle(f'{stage}__{run.name}.zip', files)))
-    manifest = dict(schema_version=1, source=json_file(RESULTS/'dataset_source.json'),
+    manifest = dict(schema_version=2, publication_scope='Pre-proposal experiments and RQ1/RQ2 only',
+                    proposal_phase_cutoff='2026-10-22', source=json_file(RESULTS/'dataset_source.json'),
                     clean_indices_sha256=sha256((ROOT/'data/split_indices_clean.npz').read_bytes()).hexdigest(),
                     exclusions=['dataset image downloads', 'model weights and tensor feature caches',
-                                'virtual environments', 'temporary files', 'incomplete or smoke runs'],
+                                'virtual environments', 'temporary files', 'incomplete or smoke runs',
+                                'separate post-proposal held-out test study', 'superseded post-proposal run archives'],
                     archives=entries)
     (OUTPUT/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     readme = ('# Experiment and result archives\n\n'
-              'These bundles preserve the existing local outputs from every completed full run, '
-              'including earlier historical CNN and model-extension runs. The `latest` column '
-              'identifies the runs selected by the local latest-run pointers. Headline research-question '
+              'These bundles contain only pre-proposal work and the source/training/evaluation runs '
+              'that support RQ1 and RQ2. Historical pre-proposal CNN runs are retained; '
+              'superseded post-proposal archives and the separate November held-out test study '
+              'are outside this publication scope. Local originals remain on disk. The `latest` '
+              'column identifies the selected runs. Headline research-question '
               'comparisons are in [RESEARCH_QUESTIONS_RESULTS.md](../../docs/RESEARCH_QUESTIONS_RESULTS.md).\n\n'
               'Included where available: configuration and source snapshots, training histories, '
               'selected-epoch metrics, per-condition results, paired row-level predictions, bootstrap '
               'samples/intervals, figures, reports, integrity checks and execution/recovery logs. '
-              'Earlier historical runs are provenance records, not extra independent replications '
+              'Earlier pre-proposal runs are provenance records, not extra independent replications '
               'of the headline comparison. The analysis bundle has no training completion flag.\n\n'
               'Dataset downloads, model weights, extracted tensor feature caches, virtual environments '
               'and temporary/smoke runs are excluded. CIFAKE images must be downloaded from the '
               'pinned source; weights must be regenerated or supplied separately. Embedded example '
               'figures are diagnostic plots, not a redistribution of the dataset.\n\n'
-              '| Phase | Run | Latest | Files | Download size | Archive |\n'
-              '| --- | --- | --- | ---: | ---: | --- |\n')
+              '| Phase | Scope | Run | Latest | Files | Download size | Archive |\n'
+              '| --- | --- | --- | --- | ---: | ---: | --- |\n')
     for e in entries:
-        readme += f'| {e["stage"]} | {e["run"]} | {"yes" if e["latest"] else "historical"} | {e["file_count"]} | {e["bytes"]/1024/1024:.2f} MiB | [ZIP]({e["archive"]}) |\n'
+        readme += f'| {e["stage"]} | {e["scope"]} | {e["run"]} | {"yes" if e["latest"] else "historical pre-proposal"} | {e["file_count"]} | {e["bytes"]/1024/1024:.2f} MiB | [ZIP]({e["archive"]}) |\n'
     readme += ('\n## Integrity and reproduction\n\n'
                '[manifest.json](manifest.json) records SHA-256 digests for every ZIP and every '
                'member. ZIP metadata is fixed so packaging the same inputs yields the same bytes. '
@@ -123,9 +136,14 @@ def main():
                'or a promise of bit-for-bit results on a different device. Paired predictions and '
                'bootstrap samples can be inspected without dataset images or checkpoint weights; '
                'NPZ archives contain numeric arrays and can be read with `numpy.load(..., allow_pickle=False)`.\n\n'
-               'The original held-out test belongs to the earlier locked study. Later architecture, '
-               'blur-adaptation and corruption experiments are exploratory validation analyses; '
-               'these bundles do not create new held-out evidence.\n')
+               'Motion/defocus and blur→JPEG bundles are retained because those are explicit '
+               'RQ1/RQ2 evaluation conditions. Custom-model training and its RGB-only construction '
+               'control support RQ1; Gaussian adaptation and its clean-continuation control support '
+               'RQ2. They are not additional research questions.\n\n'
+               'The historical held-out study was already examined, but its results are outside '
+               'this repository snapshot. RQ1/RQ2 remain exploratory validation analyses; removing '
+               'an old publication artifact does not restore an unseen test set. The pre-proposal '
+               'locked protocol remains as a historical planning document.\n')
     (OUTPUT/'README.md').write_text(readme)
     print(f'Verified {len(entries)} archives, {sum(e["file_count"] for e in entries)} files, '
           f'{sum(e["bytes"] for e in entries)/1024/1024:.2f} MiB')

@@ -31,3 +31,14 @@ results/*
 *.safetensors
 checkpoints/*
 !checkpoints/README.md
+
+# Outside the current pre-proposal + RQ1/RQ2 publication scope; keep local copies.
+/docs/FINAL_TEST_REPORT.md
+/output/pdf/CIFAKE_Final_Project_Report.pdf
+/src/11_final_test.py
+/tests/test_final_test_statistics.py
+/results/summary/test_*
+/results/figures/test_*
+/results/summary/artifact_manifest.json
+/results/experiments/test__*.zip
+/results/experiments/model_extension__20261126_124345_372083.zip

@@ -1,8 +1,30 @@
 {
-  "schema_version": 1,
-  "published_snapshot_at": "2026-12-04T15:27:05.210569+09:00",
+  "schema_version": 2,
+  "published_snapshot_at": "2026-12-07T16:04:44.325176+09:00",
   "repository": "https://github.com/Yamin310702/cifake-robustness-project",
-  "base_commit": "3bd113a7cc9764374afacd1bb04db6a79b30f7be",
+  "base_commit": "7b1e58bf38cde9de66824800792995600bc1058d",
+  "publication_scope": "Pre-proposal experiments and RQ1/RQ2 only",
+  "scope_map": {
+    "pre_proposal": [
+      "dataset preparation and cleanup",
+      "CNN/MobileNet training and original validation/error analysis",
+      "historical planned test protocol"
+    ],
+    "RQ1": [
+      "five original saved pipelines",
+      "source-model training and custom construction control"
+    ],
+    "RQ2": [
+      "original custom model",
+      "Gaussian CE",
+      "Gaussian CE plus consistency",
+      "matched clean-continuation control"
+    ],
+    "shared_support": [
+      "Gaussian/motion/defocus/JPEG/blur-to-JPEG operators and evaluation caches",
+      "paired statistics and checkpoint metadata"
+    ]
+  },
   "source": {
     "repository": "dragonintelligence/CIFAKE-image-dataset",
     "revision": "6eebd6090fe3c0d9d44f899a25f0a34e3c2dad31",
@@ -24,17 +46,38 @@
   },
   "clean_indices_sha256": "dc95788e7de8c5d0a32d9613fd2d8208d286694877ab03e3dc712604b22430a9",
   "validation": {
-    "unit_tests_passed": 19,
-    "experiment_archives_verified": 14,
-    "archive_member_files_verified": 432,
-    "npz_arrays_read_without_pickle": 1478,
-    "new_held_out_evaluation": false
+    "published_unit_tests_passed": 15,
+    "tests_run_in_copy_without_excluded_files": true,
+    "experiment_archives_verified": 12,
+    "archive_member_files_verified": 367,
+    "npz_arrays_read_without_pickle": 1395,
+    "RQ1_RQ2_phase_manifest_unchanged": true,
+    "new_training_or_dataset_evaluation": false
   },
-  "excluded": [
+  "removed_from_current_git_tree_only": [
+    "docs/FINAL_TEST_REPORT.md",
+    "output/pdf/CIFAKE_Final_Project_Report.pdf",
+    "results/experiments/model_extension__20261126_124345_372083.zip",
+    "results/experiments/test__20261123_171216_821719.zip",
+    "results/figures/test_accuracy_difference_intervals.png",
+    "results/figures/test_class_recall_and_prediction_bias.png",
+    "results/figures/test_robustness_drops.png",
+    "results/summary/artifact_manifest.json",
+    "results/summary/test_accuracy_difference_intervals.csv",
+    "results/summary/test_metrics.csv",
+    "results/summary/test_metrics.json",
+    "src/11_final_test.py",
+    "tests/test_final_test_statistics.py"
+  ],
+  "local_originals_preserved_and_hash_verified": true,
+  "history_rewritten": false,
+  "exclusions": [
+    "separate post-proposal held-out execution/results/PDF",
+    "superseded post-proposal source-run archive",
+    "mixed-scope historical global manifest",
     "downloaded dataset images",
     "model weights and tensor feature caches",
-    "virtual environment and download caches",
-    "temporary files and smoke runs"
+    "virtual environments and temporary/smoke runs"
   ],
   "files": {
     ".gitattributes": {
@@ -42,12 +85,12 @@
       "bytes": 254
     },
     ".gitignore": {
-      "sha256": "cf1ffcad4f2f1d23e5a91a4a813fbda98630b54ee2dfa1e9bddc9d9be0940684",
-      "bytes": 566
+      "sha256": "4410c5932bc1ffb38fbba91df320291eeb13f9914441cde0c73c71b521be4134",
+      "bytes": 966
     },
     "README.md": {
-      "sha256": "dfe966d792e757011e106fa8115273b2206539b10a094323800868260d3e2047",
-      "bytes": 26459
+      "sha256": "6fde5d78a917761a2ca6286f0bd0c45f1497fb1dd3141853b86f7e4c87bb25e4",
+      "bytes": 10279
     },
     "checkpoints/README.md": {
       "sha256": "69cdeff1280ae0c0111c084e349b2a15e66a99d8e3598c2036dc4b0f1332aa1b",
@@ -97,10 +140,6 @@
       "sha256": "44e89616c3a509e6e4e92038b241528aae3144d584f0720a5a7b434a3f48877a",
       "bytes": 2128
     },
-    "docs/FINAL_TEST_REPORT.md": {
-      "sha256": "29e87676b4317fda9b36cbc7970eb802d97992833d99bf6302e5d38a5d86f063",
-      "bytes": 5021
-    },
     "docs/MODEL_COMPARISON.md": {
       "sha256": "e17c5197e2eabaabb3b50660d80272c469b6b704faba1376526b3b5eb065570b",
       "bytes": 1143
@@ -141,10 +180,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
     },
-    "output/pdf/CIFAKE_Final_Project_Report.pdf": {
-      "sha256": "39ad388026800c68198ef92b822e5d847964223c0aea4882ed628233527d2d22",
-      "bytes": 698396
-    },
     "protocols/final_test_protocol.json": {
       "sha256": "3c6f721c4b86d749c75ad7d3279e7cd051345dc5ee065ff2865b2d97475f6be9",
       "bytes": 6065
@@ -170,8 +205,8 @@
       "bytes": 467
     },
     "results/experiments/README.md": {
-      "sha256": "72ec8d414d0211bdd61e6ff50a040dc352d54b02c513b8fa51ae6d2e3cba2aaf",
-      "bytes": 4062
+      "sha256": "a868f64ba0715e7831d3d715a6691058f1e9fc7fd4bd5122265a6f66a3b5df09",
+      "bytes": 4661
     },
     "results/experiments/analysis__20261019_152322_426607.zip": {
       "sha256": "f1ee7545410b49a5b5c696230c6479f72796ab7bf43a7854ef8a2331f174cd17",
@@ -198,16 +233,12 @@
       "bytes": 1098997
     },
     "results/experiments/manifest.json": {
-      "sha256": "ec1ddaba1b2b0c3685e3e9f80ca31415b3d0455b01f98ef07ed2772927ad9433",
-      "bytes": 76195
+      "sha256": "b10a3ec60c2aeb6f3350789ce06dd6207656ed70336e4226933e468d31c54adc",
+      "bytes": 65630
     },
     "results/experiments/mobilenet__20261019_144842_105594.zip": {
       "sha256": "6a5e17eba53f46f152b688297ab14fad1779fdf55368626b50739520e6ab87b2",
       "bytes": 116937
-    },
-    "results/experiments/model_extension__20261126_124345_372083.zip": {
-      "sha256": "0837de1f956165112d0f3229a2352acab1533fb31b07939aef5637b849801e05",
-      "bytes": 555373
     },
     "results/experiments/model_extension__20261127_020036_811761.zip": {
       "sha256": "b5f851d39ffe13eaf3682b4f6ca40f665d91ee712ccf33d1cb21c3d8afaf7518",
@@ -218,8 +249,8 @@
       "bytes": 1120383
     },
     "results/experiments/preparation_and_execution_logs.zip": {
-      "sha256": "7ad3a470fa765aadd68a6a4e9f60da2474c994a1a8ff2b8a356831f17fe48d05",
-      "bytes": 168523
+      "sha256": "bb0014a6b301ebe7c525721ef4ba4edb378f108a16967433c79f0d14acd51234",
+      "bytes": 165247
     },
     "results/experiments/research_questions__20261203_182609_187999.zip": {
       "sha256": "ae5f8d572d9464aaf5ebd5174f28792c20ddf29b7e6b0760322992ee177b4134",
@@ -228,10 +259,6 @@
     "results/experiments/robustness__20261019_151333_745283.zip": {
       "sha256": "2574b630ba8564f4918486702100a2843a744bbcced6f455b6e6619dadc9f43f",
       "bytes": 394587
-    },
-    "results/experiments/test__20261123_171216_821719.zip": {
-      "sha256": "5ab428824355bed0b277c1b4f98ec9b33f0512951c1f7c1984cee78cf2d6c6e2",
-      "bytes": 2389200
     },
     "results/figures/accuracy_difference_intervals.png": {
       "sha256": "1651a16c23233fc00a642b74a3110b4e437104764f8858b4879f5cd7bb5b1115",
@@ -305,18 +332,6 @@
       "sha256": "1a91068e293e0ffcab1a2f6b29d29abb6864c2728882d490eff98f413f687caa",
       "bytes": 227612
     },
-    "results/figures/test_accuracy_difference_intervals.png": {
-      "sha256": "a0af279c90e58fbd98280b06c6664801f588217fbfbb77ef8120d215fe53812b",
-      "bytes": 51355
-    },
-    "results/figures/test_class_recall_and_prediction_bias.png": {
-      "sha256": "1502073b72fc7eda1cf73f8ffa96f360530eef600cb7b72d6b9b5f9b18d0d906",
-      "bytes": 132844
-    },
-    "results/figures/test_robustness_drops.png": {
-      "sha256": "9924cb8a63443b99075a23a4d8c12f0be806cbfe5e021df6823745fc03130e2d",
-      "bytes": 197123
-    },
     "results/figures/training_curves_cnn.png": {
       "sha256": "8f4412e005a63712bde8009adf0759d8024204f26fd0f1162cde812a03f5b04f",
       "bytes": 85713
@@ -332,10 +347,6 @@
     "results/summary/accuracy_difference_intervals.csv": {
       "sha256": "8780b27a6a7a47162e44c2ac5467b1c466f38ea178e56b72962b33e4e6d1c222",
       "bytes": 1225
-    },
-    "results/summary/artifact_manifest.json": {
-      "sha256": "946a70d3b8027c39c76dcde781354b7d3cd556d4ba4a109fd99827e29a4d1123",
-      "bytes": 17087
     },
     "results/summary/blur_adaptation_conditions.csv": {
       "sha256": "d06547f59febabad93eb80873c17838c2c519f02c83ba64504facc8abe83e5c7",
@@ -497,21 +508,9 @@
       "sha256": "9c3b912065b855e24bd3907bad13b316edd30d1fc61520a2ab737b41dc0dd695",
       "bytes": 335
     },
-    "results/summary/test_accuracy_difference_intervals.csv": {
-      "sha256": "bb2dbba0c261eda6421cd303e1191a3b0d09324858fbb61e3c0fb8ea30c2e2d3",
-      "bytes": 1655
-    },
-    "results/summary/test_metrics.csv": {
-      "sha256": "0cbc6c6bae2a88fe9e82c685d35c3e8d7c092e0deb74ee44116d968be0aab064",
-      "bytes": 4325
-    },
-    "results/summary/test_metrics.json": {
-      "sha256": "491361e01072ae92bb18fcd6273da8a6dda4dcddead5311107731901518ae772",
-      "bytes": 40004
-    },
     "scripts/package_experiment_results.py": {
-      "sha256": "99cb6030b5321a026fcd01f553d4a1cd307ab57ef4c6567e614194502977761d",
-      "bytes": 8502
+      "sha256": "9ba3953ba066d8e01966c970ceee7f8aa01a5deb7a40956278e9d375192e597b",
+      "bytes": 10214
     },
     "src/01_explore_data.py": {
       "sha256": "4c6ffc7951b14339ca29e1ce1979e39e5231029c4b2fed820dd83cac988f503b",
@@ -552,10 +551,6 @@
     "src/10_statistical_error_analysis.py": {
       "sha256": "e4194f5c572e1cdf7cd50fa41c0dffb20a4aa5b5ef68041977144b1f8ce785ef",
       "bytes": 28196
-    },
-    "src/11_final_test.py": {
-      "sha256": "15bf273fda011ecff6fff533fe5249e568926a13b716cb830bc85b1205011302",
-      "bytes": 23761
     },
     "src/12_extend_cifake_models.py": {
       "sha256": "57210e2a817587be2928f62ad785798c0cfb4e4dea0e4092f54209f44c966fca",
@@ -673,10 +668,6 @@
       "sha256": "9697658e09a6146523e66e041422d50c7faa57d6d23c845526adf597dfdbe4c8",
       "bytes": 1272
     },
-    "tests/test_final_test_statistics.py": {
-      "sha256": "4ab4fdef023fb0746c1dbf4f5bbdc04f7e3b47f9c34f95f9b4faadd128432cf8",
-      "bytes": 2688
-    },
     "tests/test_optical_blurs.py": {
       "sha256": "9950f3ee3cb1922f9140fb0dd760ca00754aa44a07e425c33bdfa9d45beeea0a",
       "bytes": 1781
@@ -690,5 +681,5 @@
       "bytes": 2967
     }
   },
-  "note": "This manifest excludes itself. Earlier phase manifests remain unchanged historical records; their README digests refer to those earlier snapshots."
+  "note": "This manifest excludes itself. Historical research metadata can refer to excluded local artifacts; previous held-out access is not undone by publication-scope cleanup."
 }
